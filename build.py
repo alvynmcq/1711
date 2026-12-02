@@ -5,10 +5,12 @@
 Runs the art and script steps first:
   art/font.py          -> src/font.inc
   art/prologue_art.py  -> art/*.scr
+  art/wireless_art.py  -> art/wireless.scr, art/attic.scr (stage 4)
   art/portraits.py     -> art/*.bin (portraits, each its own size; a
                           witness's falter cells, art/*_falter.bin)
   scripts/script.py    -> src/chunk*.inc (one per script chunk), src/pics.inc,
                           src/port_*.inc
+  scripts/echoes.py    -> src/echoes.inc (the wireless's tables; stage 4)
   scripts/trial.py     -> src/trialc.inc (the day's common tables, below
                           C000h) and src/trialw_ID.inc (a witness; v1.0)
 then builds the bank images at C000h (v0.7; v1.0):
@@ -30,7 +32,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 ORG = 0x6000
 
 for cmd, cwd in ((["font.py"], "art"), (["prologue_art.py"], "art"),
-                 (["portraits.py"], "art"), (["script.py"], "scripts"),
+                 (["wireless_art.py"], "art"), (["portraits.py"], "art"),
+                 (["script.py"], "scripts"), (["echoes.py"], "scripts"),
                  (["trial.py"], "scripts")):
     subprocess.run([sys.executable] + cmd, cwd=os.path.join(ROOT, cwd), check=True,
                    stdout=subprocess.DEVNULL)
@@ -55,7 +58,8 @@ WBANKS = [3, 4, 6]              # the witnesses, each with its portrait, in turn
 WFILL = 7000                    # at most this much a bank, so each packs in place
 PICBANK = 7                     # the trial's pictures (v1.0)
 PIC_BANK = {"house": 1, "window": 1, "grave": 1,
-            "court": PICBANK, "dock": PICBANK, "isobel_in": PICBANK, "pillory": PICBANK}
+            "court": PICBANK, "dock": PICBANK, "isobel_in": PICBANK, "pillory": PICBANK,
+            "attic": PICBANK, "wireless": PICBANK}     # stage 4 (v1.1)
 
 
 def asm(name, text):

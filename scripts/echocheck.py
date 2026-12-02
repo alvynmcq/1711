@@ -52,8 +52,8 @@ for n in E.NOW:
         if len(wrap(p)) > ROWS:
             err(f"now/{n['after']} page {i + 1}: {len(wrap(p))} rows")
 for pid, (dial, _) in E.PEOPLE.items():
-    if len(dial) > 12:
-        err(f"person {pid}: dial name '{dial}' over 12")
+    if len(dial) > 11:
+        err(f"person {pid}: dial name '{dial}' over 11")
 for pid, (dial, _) in E.PLACES.items():
     if len(dial) > 14:
         err(f"place {pid}: dial name '{dial}' over 14")

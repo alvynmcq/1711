@@ -7,7 +7,7 @@ happened: no spectre ever appears in them.
 
 Text rules (scripts/echocheck.py checks them):
   a page       at most 7 rows of 40 columns, word-wrapped
-  dial names   people at most 12 characters, places at most 14
+  dial names   people at most 11 characters, places at most 14
 Never "witch", anywhere. The accused are ordinary in their own echoes.
 Humour at the Mayor and the minister only.
 
@@ -51,12 +51,20 @@ TAG = {
 }
 
 
+# The set as Ruth finds it (stage 4 step 1): left at the morning of the
+# trial, the hall, no one switched on.
+START = (31, "MAR", "MORNING", "hall")
+
+
 def echo(id, day, month, time, place, people, pages, names=(), places=(),
-         leads=(), count=False):
-    """leads: (echo id, the words in this echo that point to it)."""
+         leads=(), count=False, show=None):
+    """leads: (echo id, the words in this echo that point to it).
+    show: what is on screen above the text, ("portrait", name) or
+    ("pic", name); None for the text alone."""
     return {"id": id, "day": day, "month": month, "time": time, "place": place,
             "people": list(people), "pages": pages, "names": list(names),
-            "places": list(places), "leads": list(leads), "count": count}
+            "places": list(places), "leads": list(leads), "count": count,
+            "show": show}
 
 
 ECHOES = [
@@ -74,7 +82,8 @@ ECHOES = [
         "HUGH: 'Lowry will show you your room in the morning. Go up and "
         "sleep, miss. You are white as the wall.'",
     ], names=["mwylie", "lowry"], places=["kitchen", "room"],
-       leads=[("kitchen", "They will be there tonight.")]),
+       leads=[("kitchen", "They will be there tonight.")],
+       show=("portrait", "isobel")),
 
     echo("kitchen", 28, "FEB", "NIGHT", "kitchen", ["lowry", "mwylie"], [
         "The fire banked. Two women, and a pot of something going cold. "

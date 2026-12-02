@@ -22,6 +22,11 @@ A script is a list of steps run by the engine's `run` (src/main.asm):
   ("label", name) / ("jump", name)
   ("trial",)                       the cross-examination (src/trial.asm, data
                                    from scripts/trial.py, v0.9) until it ends
+  ("wireless", fresh)              the wireless (src/wireless.asm, stage 4) until
+                                   an echo is tuned (its chunk is loaded) or X
+                                   (the title); fresh = 1 sets the dials as Ruth
+                                   finds them. The last step of its chunk.
+  ("text0", row)                   say/story/wait use the text area from row on
   ("end",)                         return to the caller
 
 Each script is a chunk, packed with ZX0 and unpacked by the engine into
@@ -49,9 +54,11 @@ PSIZE = {name: (pw, ph) for name, _, pw, ph in _P}
 
 # opcodes (must match src/main.asm)
 OP = dict(end=0, cls=1, pic=2, text=3, type=4, wait=5, pause=6, border=7,
-          clrrows=8, jump=9, choice=10, trial=11, load=12, portrait=13)
+          clrrows=8, jump=9, choice=10, trial=11, load=12, portrait=13,
+          wireless=14)
 
 BLK, YEL, BYEL, WHT, BWHT, RED, BRED, CYN = 0x00, 0x06, 0x46, 0x07, 0x47, 0x02, 0x42, 0x05
+GRN, BGRN = 0x04, 0x44            # 1985 (stage 4): the wireless's green
 TEXT0 = 15                        # first text row under a picture
 MARGIN = 4                        # the engine's left margin in pixels
 COLS = (256 - 2 * MARGIN) // FONTW  # characters per line from column 0 (41)
@@ -82,6 +89,7 @@ class Compiler:
         self.row = TEXT0
         self.text0 = TEXT0
         self.empty = True
+        self.closed = False
 
     def begin(self, name):
         if self.chunks or self.out:
@@ -90,6 +98,7 @@ class Compiler:
         self.out = ["%s:" % name]
         self.stubs = {}
         self.empty = True
+        self.closed = False
         self.label(name)
 
     def finish(self):
@@ -128,6 +137,7 @@ class Compiler:
 
     def step(self, st):
         k = st[0]
+        assert not self.closed, "%s: a step after ('wireless',)" % self.cur
         if k == "label":
             self.label(st[1])
             self.out.append("%s:" % st[1])
@@ -136,6 +146,11 @@ class Compiler:
         elif k == "trial":
             self.db(OP["trial"], len(self.chunks) + 1)
             self.begin(self.cur + "_after")
+        elif k == "wireless":
+            self.db(OP["wireless"], st[1])
+            self.closed = True
+        elif k == "text0":
+            self.text0 = self.row = st[1]
         elif k == "cls":
             self.db(OP["cls"], st[1])
             self.text0 = self.row = 1
@@ -262,4 +277,5 @@ def build(scripts, pics):
 if __name__ == "__main__":
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from story import SCRIPTS, PICS
-    build(SCRIPTS, PICS)
+    from echoes import scripts as echo_scripts     # stage 4: the attic, the echoes
+    build(SCRIPTS + echo_scripts(), PICS)

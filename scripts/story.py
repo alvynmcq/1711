@@ -15,7 +15,7 @@ says or swears, never as fact:
 """
 from script import BLK, YEL, BYEL, WHT, BWHT, RED, BRED, CYN
 
-VERSION = "v1.0"
+VERSION = "v1.1"
 
 TITLE = [
     ("cls", WHT),
@@ -26,8 +26,9 @@ TITLE = [
     ("text", 10, 3, YEL, "events, and the trial that followed."),
     ("text", 16, 7, BWHT, "SPACE  Begin"),
     ("text", 17, 7, WHT, "C      Credits"),
+    ("text", 19, 7, YEL, "T      The trial (v1.0)"),
     ("text", 22, 1, WHT, VERSION),
-    ("choice", [(" ", "prologue"), ("C", "credits")]),
+    ("choice", [(" ", "attic"), ("C", "credits"), ("T", "prologue")]),
 ]
 
 PROLOGUE = [
@@ -181,4 +182,5 @@ CREDITS = [
 ]
 
 SCRIPTS = [("title", TITLE), ("prologue_start", PROLOGUE), ("credits_start", CREDITS)]
-PICS = ["house", "window", "grave", "court", "dock", "isobel_in", "pillory"]
+PICS = ["house", "window", "grave", "court", "dock", "isobel_in", "pillory",
+        "attic", "wireless"]

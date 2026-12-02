@@ -10,7 +10,8 @@
 # Miss Halliday, written. X, Y: she stands down; Margaret Wylie is called;
 # her first line, and SPACE presses it (nothing more in it).
 frames 7640
-every 60 40 21 SPACE
+60 T          # v1.1: T on the title is the trial
+every 100 40 20 SPACE
 1190 P
 1490 SPACE
 1740 SPACE

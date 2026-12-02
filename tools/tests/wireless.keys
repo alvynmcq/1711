@@ -1,0 +1,36 @@
+# Stage 4 step 1 (v1.1): SPACE on the title, Ruth's attic (two pages; the
+# SPACE that begins also skips page 1's typing), the wireless as she finds
+# it (31 MAR 1711, MORNING, the hall, nobody on). A held 54 frames, then a
+# tap: 28 FEB. P, Q Q: EVENING. P P: ISOBEL on, P: HUGH WYLIE on (lit
+# yellow; the chosen name on green paper). ENTER: the set warms up, the
+# tag's echo (four pages, Isobel's portrait), Ruth's notebook, the set again.
+# O O O: the time dial; Q: NIGHT; ENTER: static, the needle flickers and
+# drops. X: the title.
+frames 1520
+every 60 40 4 SPACE
+shot 50 90 130 220
+every 240 6 9 A
+shot 300
+310 A
+330 P
+350 Q
+370 Q
+390 P
+410 P
+430 SPACE
+450 P
+470 SPACE
+shot 380 440 480
+500 ENTER
+shot 530 600 640
+every 660 40 12 SPACE
+shot 650 690 730 770 810 850 890 930 970 1010 1050 1090 1130
+1150 O
+1170 O
+1190 O
+1210 Q
+shot 1240
+1260 ENTER
+shot 1270 1290 1320 1350 1380
+1420 X
+shot 1470

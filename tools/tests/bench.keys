@@ -6,7 +6,8 @@
 # hears the next line (4 minutes), past her 80 in the box and past seven:
 # the bell, a candle out, she stands down; Margaret Wylie is called.
 frames 3140
-every 60 40 21 SPACE
+60 T          # v1.1: T on the title is the trial
+every 100 40 20 SPACE
 1190 ENTER
 1240 5
 1290 ENTER

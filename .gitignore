@@ -28,3 +28,4 @@ src/trialc.inc
 src/trialw_*.inc
 src/witnesses.txt
 src/wsize.*
+src/echoes.inc

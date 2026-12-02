@@ -7,7 +7,7 @@
 # page, 7 (Dickey's words); Gilmour: P P P, 8 (the thirty); Gordon: 0 (he
 # sent for Janet Moore). Then Isobel brought in.
 frames 6700
-60 SPACE
+60 T          # v1.1: T on the title is the trial
 100 SPACE
 140 SPACE
 180 SPACE

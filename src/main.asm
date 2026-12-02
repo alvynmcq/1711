@@ -1,6 +1,7 @@
 ; ============================================================
-;  1711  (working title) - v1.0: title, prologue, the trial (the
-;  day: the witnesses, the charges, the verdict), credits
+;  1711  (working title) - v1.1: title, Ruth's attic and the
+;  wireless (stage 4, 1985: wireless.asm), and still the v1.0 trial
+;  (the day: the witnesses, the charges, the verdict), credits
 ;  ZX Spectrum 128K. pasmo syntax. Loaded at 6000h by the BASIC
 ;  loader (CLEAR 24575). Everything here stays below C000h; the
 ;  scripts, pictures and the trial are in banks paged in at C000h
@@ -128,7 +129,7 @@ detect128:
 ;  The script interpreter. HL = script. Each handler takes its
 ;  arguments from (HL), leaves HL after them and jumps to run.
 ; ============================================================
-NOPS    EQU 14
+NOPS    EQU 15
 
 run:    ld a,(hl)
         inc hl
@@ -153,7 +154,7 @@ run_bad:
 
 optab:  dw op_end,op_cls,op_pic,op_text,op_type,op_wait
         dw op_pause,op_border,op_clrrows,op_jump,op_choice
-        dw op_trial,op_load,op_portrait
+        dw op_trial,op_load,op_portrait,op_wireless
 
 op_end: ret
 
@@ -291,6 +292,12 @@ op_trial:                   ; db chunk: the cross-examination (trial.asm),
         push af             ; been paged in over the scripts'
         call trial
         pop af
+        call loadchunk
+        jp run
+
+op_wireless:                ; db fresh: the wireless (wireless.asm) until an
+        ld a,(hl)           ; echo is tuned (its chunk) or X (the title)
+        call wireless
         call loadchunk
         jp run
 
@@ -745,6 +752,8 @@ frames: dw 0
 
         INCLUDE "trialc.inc"        ; the day's common tables (scripts/trial.py, v1.0)
         INCLUDE "trial.asm"
+        INCLUDE "echoes.inc"        ; the wireless's tables (scripts/echoes.py, stage 4)
+        INCLUDE "wireless.asm"
         INCLUDE "dzx0_standard.asm"
         INCLUDE "font.inc"
         INCLUDE "banks.inc"         ; chunks, pictures, portraits: bank + address (build.py)

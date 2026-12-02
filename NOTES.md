@@ -1,4 +1,4 @@
-# 1711 (working title): project notes, stage 4 (1985)
+# 1711 (working title): project notes, stage 4 (1985), v1.1
 
 A ZX Spectrum 128K game. Islandmagee, 1985. Ruth Agnew, a clerk from
 Carrickfergus Borough Council, is listing the contents of Braehead House
@@ -17,7 +17,8 @@ is supposed to be a game"). The w1711 graphic novel (CC BY-NC-ND) was read
 for research only: nothing from it is used.
 
 **Stage 4 (decided 2 Dec) replaces the courtroom.** See "Stage 4: 1985,
-the wireless", next. v1.0 (the courtroom day, 28 Nov, commit 1b7ce26) is
+the wireless", next; step 1 (the wireless screen and the tag's echo) is
+in v1.1: see "What v1.1 has", under it. v1.0 (the courtroom day, 28 Nov, commit 1b7ce26) is
 kept in git and described below it as history; its testimony, portraits,
 pictures, text engine and build carry over.
 
@@ -113,8 +114,8 @@ and the ledger. scripts/echocheck.py walks it from the paper tag as a
 player would (only named people and places on the dials), and checks every
 echo is reachable, every ledger answer is shown by a reachable echo, the
 text fits (40 columns, 7 rows a page) and "witch" appears nowhere. The
-first chain (seven echoes, 28 Feb to 3 Mar, and three 1985 scenes) is drafted; the engine is not
-started.
+first chain (seven echoes, 28 Feb to 3 Mar, and three 1985 scenes) is drafted. v1.1 (step 1)
+compiles the tag's echo and the first two 1985 scenes; the rest is step 2.
 
 ### Decided (2 Dec)
 1. The finder is Ruth Agnew, a clerk with Carrickfergus Borough Council.
@@ -125,14 +126,82 @@ started.
 3. The wireless as above: three dials and a row of name switches.
 
 ### Next
-1. The wireless screen (O/P between dials and the name row, Q/A, SPACE,
-   ENTER, static on a miss) playing the tag's echo, with Ruth's attic
-   scene before it.
-2. scripts/echoes.py to compile data/echoes.py for the engine, as
-   scripts/trial.py did for the trial; a keytest for the tag's echo.
+1. Done in v1.1 (2 Dec): the wireless screen playing the tag's echo, with
+   Ruth's attic scene before it. See "What v1.1 has".
+2. scripts/echoes.py compiles every echo, not just the tag's: the names
+   and places an echo adds go onto the dials (the engine already ORs them
+   in; v1.1 writes them as 0), each echo's picture or portrait (`show`),
+   the 1985 scene after "fit". A keytest for the tag's echo is done
+   (wireless.keys); add one for the kitchen and the left-to-the-player
+   Brown's Bay echo. Check the name rows' scrolling once there are more
+   than six names (wl_scroll, untested with two).
 3. The rest of March: the thirty women, Janet Moore, the arrests, the
    gaol, the trial and the pillory as the last echoes; the ledger for all
    eight accused; Ruth's ending.
+
+## What v1.1 has (stage 4, step 1; 2 Dec)
+
+The title: SPACE Begin (1985), C Credits, T The trial (v1.0). The
+courtroom day is kept behind T, unchanged, until stage 4 has its own
+ending (its tests now press T); remove it then, with trial.asm.
+
+- **Ruth's attic** (chunk "attic"): the attic picture, NOW "start"'s two
+  pages in white, then the wireless as she finds it.
+- **The wireless** (src/wireless.asm, `wireless`, script op 14
+  `("wireless", fresh)`, always the last step of its chunk): the set's
+  face (art/wireless_art.py, the whole screen), the paper tag printed on
+  white paper over the grille (rows 4-8, cells 16-30, the tag's text
+  wrapped to 19 characters), and in the dial window, in green:
+  - rows 11-13: DATE, TIME, PLACE; the chosen dial bright with ">".
+  - rows 15-16: the names, three to a row (cells 2, 11, 20; 11
+    characters each, so echocheck now limits people's dial names to 11).
+    Off: green. On: bright yellow (bright green was too close to green
+    to tell). The chosen name: a green box if off, a yellow box if on.
+  - row 18: SIGNAL, 20 segments, a dotted line at rest.
+  - rows 22-23: the keys.
+  O/P move along date, time, place, then the names; Q/A turn a dial
+  (the date rolls the month over and stops with a click at 1 SEP 1710 and
+  31 MAR 1711; time and place go round), held: after 14 frames every
+  other frame, after 12 repeats every frame (about a month a second);
+  only the turned dial is redrawn, so it keeps up. SPACE on a name: on or
+  off, a click if four are on already. ENTER: a match (date, time, place,
+  and exactly the people on) warms the set up (the needle climbs with a
+  rising hum, then holds) and loads the echo's chunk; anything else is AY
+  noise dying away, the needle flickering, then dropping. X: the title.
+  The key held when the set appears is ignored until it is let go.
+- **The set as Ruth finds it** (data/echoes.py START, decided here, easy
+  to change): 31 MAR 1711, MORNING, the hall, nobody on; left at the
+  morning of the trial. The tag's echo is 31 days back: A held about a
+  second.
+- **An echo** (chunk "echo_ID"): the screen cleared, its `show` (Isobel's
+  portrait for the tag's echo, at row 0, cell 11), the setting in bright
+  green on row 13, its pages typed in candle yellow from row 15, then the
+  1985 scene after it (the attic picture; Ruth's notebook lines in bright
+  green), then the set again with its setting kept. Hearing an echo again
+  plays it again, scene and all.
+- **scripts/echoes.py**: `scripts()` gives script.py the attic and echo
+  chunks (new steps: "wireless", "text0" to put the text area under a
+  portrait); run after script.py it writes src/echoes.inc: the dial
+  names, the tag, START, the tag's people and places as masks (32 people,
+  16 places at most), and each echo as 15 bytes (day, month, time, place,
+  people mask 4, chunk, names added 4, places added 2), then 0.
+- **Pictures**: attic (rows 0-13: the roof's slope, the skylight, tea
+  chests, the set on the boards, its dial faintly green, the dust sheet
+  in folds) and wireless (the whole screen), both in bank 7.
+- Memory: code 6000h-9C01h, 15362 bytes (9214 free below C000h); bank 1
+  ends further on (the two new chunks, 1416 bytes, packed); bank 7 has
+  the two pictures (10780 free). Tape 44069 bytes.
+- Known: the SPACE that begins also skips the typing of the attic's
+  first page (the chunk unpacks faster than the prologue's did).
+
+Tests (v1.1): wireless.keys (title, the attic, the set as found, A held
+then tapped to 28 FEB, EVENING, both names on, ENTER, the warm-up, the
+echo's four pages, Ruth's notebook, the set again, O O O Q to NIGHT,
+ENTER: static, X: the title). Every screen looked at before the
+reference was written. The courtroom tests press T on the title; the
+references that changed are the title (the T line, v1.1), the credits
+(v1.1) and the end of verdict.keys (its SPACE on the title now goes to
+the attic and the set).
 
 ## History: the courtroom (v1.0 and before)
 
@@ -804,6 +873,11 @@ raw; bank 3 goes packed, 3222 bytes for 6731).
 | File | What it is |
 |---|---|
 | src/main.asm | The engine: 128K check, paging (`page`, `farent`), IM2 handler, script interpreter, text, keys |
+| src/wireless.asm | The wireless (v1.1): dials, name switches, tuning, static, warm-up |
+| scripts/echoes.py | Compiles data/echoes.py: echo and attic chunks for script.py, src/echoes.inc for the wireless |
+| art/wireless_art.py | The set's face and Ruth's attic (v1.1) |
+| data/echoes.py | Stage 4: people, places, the tag, the echoes, 1985, the ledger |
+| scripts/echocheck.py | Walks the echoes as a player would; checks text, names, "witch" |
 | src/boot.asm | The boot stub (v0.7): loads the banks, writes the IM2 table into each; sits in abuf |
 | src/dzx0_standard.asm | ZX0 decoder (Einar Saukas, BSD 3-Clause, tools/zx0/LICENSE) |
 | scripts/story.py | Title, prologue and credits as scripts; the name list |

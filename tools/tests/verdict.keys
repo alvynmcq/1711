@@ -9,7 +9,7 @@
 # time: Janet Boyd and Bessie Shaw acquitted, the rest guilty; "Some are
 # acquitted"; the pillory; what happened in 1711; the credits.
 frames 5000
-60 SPACE
+60 T          # v1.1: T on the title is the trial
 100 SPACE
 140 SPACE
 180 SPACE

@@ -3,5 +3,6 @@
 # as the prologue chunk is still unpacking) -> the court card -> the trial
 # (v0.9: Lyle, the Assizes card; the 15th SPACE begins the trial).
 frames 700
-every 60 40 15 SPACE
+60 T          # v1.1: T on the title is the trial
+every 100 40 14 SPACE
 shot 50 135 175 215 255 295 335 375 415 455 495 535 575 615 655
