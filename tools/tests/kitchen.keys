@@ -1,0 +1,40 @@
+# Stage 4 step 2 (v1.2): the tag's echo as in wireless.keys, which adds
+# MARGARET W., MEG LOWRY, the kitchen and Isobel's room to the dials; then
+# HUGH WYLIE and ISOBEL off, the place dial to KITCHEN, the time to NIGHT,
+# MARGARET W. and MEG LOWRY on, ENTER: the kitchen echo (Lowry's portrait,
+# four pages; it adds JANET BOYD, BESSIE SHAW and BROWN'S BAY), the set
+# again with six names.
+frames 2160
+every 60 40 4 SPACE
+every 240 6 9 A
+310 A
+330 P
+350 Q
+370 Q
+390 P
+410 P
+430 SPACE
+450 P
+470 SPACE
+500 ENTER
+every 660 40 12 SPACE
+shot 1130
+1150 SPACE
+1170 O
+1190 SPACE
+1210 O
+1230 Q
+1250 O
+1270 Q
+1290 P
+1310 P
+1330 P
+1350 P
+1370 SPACE
+1390 P
+1410 SPACE
+shot 1240 1280 1420
+1440 ENTER
+shot 1500 1580
+every 1600 40 7 SPACE
+shot 1590 1630 1670 1710 1750 1790 1830 1870 1910 2000 2150

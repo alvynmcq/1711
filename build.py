@@ -57,9 +57,9 @@ SCRIPTBANK = 1                  # bank 1: scripts, the prologue's pictures, Isob
 WBANKS = [3, 4, 6]              # the witnesses, each with its portrait, in turn
 WFILL = 7000                    # at most this much a bank, so each packs in place
 PICBANK = 7                     # the trial's pictures (v1.0)
-PIC_BANK = {"house": 1, "window": 1, "grave": 1,
+PIC_BANK = {"house": PICBANK, "window": PICBANK, "grave": PICBANK,     # v1.2: out of bank 1, for the echoes
             "court": PICBANK, "dock": PICBANK, "isobel_in": PICBANK, "pillory": PICBANK,
-            "attic": PICBANK, "wireless": PICBANK}     # stage 4 (v1.1)
+            "attic": PICBANK, "wireless": PICBANK, "brownsbay": PICBANK}     # stage 4
 
 
 def asm(name, text):

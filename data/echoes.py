@@ -99,7 +99,7 @@ ECHOES = [
         "from the press, the good one, and I'll find it if I have to turn "
         "the girl's room out.'",
     ], names=["boyd", "shaw"], places=["boyds"],
-       leads=[("apron", "I'll be up at first light. ... the girl's room")]),
+       leads=[("apron", "I'll be up at first light. ... the girl's room")], show=("portrait", "lowry")),
 
     echo("apron", 1, "MAR", "MORNING", "room", ["isobel", "lowry"], [
         "Grey light. LOWRY, on her knees by the bolster: 'Here it is. The "
@@ -112,7 +112,7 @@ ECHOES = [
         "master says Mr Gordon is to come and pray with you this evening, "
         "and the family with him.'",
     ], names=["gordon"],
-       leads=[("fit", "Mr Gordon is to come ... this evening")]),
+       leads=[("fit", "Mr Gordon is to come ... this evening")], show=("portrait", "isobel")),
 
     echo("fit", 1, "MAR", "EVENING", "room", ["isobel", "hugh", "mwylie",
                                                "gordon"], [
@@ -133,7 +133,7 @@ ECHOES = [
        leads=[("brownsbay", "an old woman ... by the bed (where was she?)"),
               ("fetched", "Dickey will fetch her here in the morning"),
               ("parlour", "dine with Mayor Ellis the day after tomorrow")],
-       count=True),
+       count=True, show=("portrait", "gordon")),
 
     # Left to the player: Isobel cried that Janet Boyd was at the bed on the
     # first of March, at evening prayers. Where was Janet Boyd?
@@ -146,7 +146,7 @@ ECHOES = [
         "'Good girl. Make him wait.'",
         "They laugh. Janet threads the needle again: her eyes are not what "
         "they were. Neither of them leaves the house all evening.",
-    ]),
+    ], show=("pic", "brownsbay")),
 
     echo("fetched", 2, "MAR", "MORNING", "hall", ["isobel", "dickey", "boyd",
                                                   "shaw"], [
@@ -159,7 +159,7 @@ ECHOES = [
         "JANET BOYD: 'I never set foot in this house since the mistress "
         "sent me away, and that's the truth before God.' BESSIE, very "
         "quiet: 'Mammy.'",
-    ]),
+    ], show=("portrait", "dickey")),
 
     echo("parlour", 3, "MAR", "NOON", "parlour", ["ellis", "gordon"], [
         "A good fire, a better dinner. MAYOR ELLIS: 'Two already, Mr "
@@ -171,7 +171,7 @@ ECHOES = [
         "she does not, the Lord is being careful.'",
         "MAYOR ELLIS: 'I always find, Mr Gordon, that a test works best "
         "when one knows the answer first.' He helps himself to the goose.",
-    ], names=["moore"]),
+    ], names=["moore"], show=("portrait", "ellis")),
 ]
 
 # 1985: shown after the echo named (or "start", before the first tuning).

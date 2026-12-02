@@ -15,7 +15,7 @@ says or swears, never as fact:
 """
 from script import BLK, YEL, BYEL, WHT, BWHT, RED, BRED, CYN
 
-VERSION = "v1.1"
+VERSION = "v1.2"
 
 TITLE = [
     ("cls", WHT),
@@ -183,4 +183,4 @@ CREDITS = [
 
 SCRIPTS = [("title", TITLE), ("prologue_start", PROLOGUE), ("credits_start", CREDITS)]
 PICS = ["house", "window", "grave", "court", "dock", "isobel_in", "pillory",
-        "attic", "wireless"]
+        "attic", "wireless", "brownsbay"]

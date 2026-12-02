@@ -1,0 +1,61 @@
+# Stage 4 step 2 (v1.2): the tag's echo as in wireless.keys; during it
+# every name and place is poked onto the dials (ten names: four rows, two
+# shown). Back at the set: HUGH WYLIE and ISOBEL off; the place dial Q Q Q
+# to BROWN'S BAY; the date Q to 1 MAR (EVENING already); P along the names
+# to JANET BOYD (on) and BESSIE SHAW (on), on to JANET MOORE (the rows
+# scroll down), back O O O O to BESSIE SHAW (they scroll up); ENTER: Janet
+# Boyd's house at the hour Isobel cried out she was at the bed.
+frames 2400
+every 60 40 4 SPACE
+every 240 6 9 A
+310 A
+330 P
+350 Q
+370 Q
+390 P
+410 P
+430 SPACE
+450 P
+470 SPACE
+500 ENTER
+poke 700 wl_kp=255
+poke 700 wl_kp+1=3
+poke 700 wl_kl=31
+every 660 40 12 SPACE
+shot 1130
+1150 SPACE
+1170 O
+1190 SPACE
+1210 O
+1230 Q
+1250 Q
+1270 Q
+1290 O
+1310 O
+1330 Q
+shot 1340
+1350 P
+1370 P
+1390 P
+1410 P
+1430 P
+1450 P
+1470 P
+1490 SPACE
+1510 P
+1530 SPACE
+shot 1540
+1550 P
+1570 P
+1590 P
+1610 P
+shot 1620
+1630 O
+1650 O
+1670 O
+1690 O
+shot 1700
+1720 ENTER
+shot 1800 1870
+every 1880 40 4 SPACE
+shot 1910 1990 2070 2140 2200

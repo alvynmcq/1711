@@ -15,9 +15,8 @@ Two halves:
                set as Ruth finds it, and each echo's setting with the
                number of its chunk (from src/chunks.txt).
 
-Step 1 (2 Dec): only the tag's echo is compiled (the echoes that can be
-tuned with the tag's people and places alone), and the names an echo adds
-to the dials stay off (written as 0); step 2 compiles the rest.
+Step 2 (2 Dec): every echo is compiled, and each adds the people and
+places it names to the dials when it is heard.
 """
 import importlib.util
 import os
@@ -27,7 +26,7 @@ import textwrap
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 sys.path.insert(0, HERE)
-from script import BLK, YEL, WHT, GRN, BGRN, COLS  # noqa: E402
+from script import BLK, YEL, WHT, GRN, BGRN, COLS, PSIZE  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("echodata", os.path.join(ROOT, "data", "echoes.py"))
 E = importlib.util.module_from_spec(_spec)
@@ -51,9 +50,11 @@ def heading(e):
 
 
 def compiled():
-    """The echoes in this build: (step 1) those the tag's dials can tune."""
-    on = set(E.TAG["people"]), set(E.TAG["places"])
-    return [e for e in E.ECHOES if set(e["people"]) <= on[0] and e["place"] in on[1]]
+    """The echoes in this build: all of them (step 2)."""
+    return list(E.ECHOES)
+
+
+COUNT = ["no", "one", "two", "three", "four", "five", "six"]
 
 
 def now(after):
@@ -76,14 +77,20 @@ def scripts():
         steps = [("cls", BLK)]
         show = e["show"]
         if show and show[0] == "portrait":
-            steps.append(("portrait", show[1], 0, 11))
+            pw, ph = PSIZE[show[1]]
+            assert ph <= 14, show
+            steps.append(("portrait", show[1], 0, (32 - pw) // 2))
         elif show:
             steps.append(("pic", show[1]))
         h = heading(e)
         assert len(h) <= COLS, h
-        steps += [("text", 13, (COLS - len(h)) * 6 // 16, BGRN, h), ("text0", 15)]
+        steps += [("text", 14, (COLS - len(h)) * 6 // 16, BGRN, h), ("text0", 15)]
         for p in e["pages"]:
             steps += [("story", YEL, p), ("wait",)]
+        if e["count"]:                    # how many echoes its clues lead to
+            n = len(e["leads"])
+            steps += [("story", BGRN, "The needle will not settle. This echo leads to %s more."
+                       % COUNT[n]), ("wait",)]
         if now(e["id"]):
             steps += now_steps(now(e["id"]))
         steps.append(("wireless", 0))
@@ -143,10 +150,11 @@ def table():
     L.append("WL_ESIZE EQU 15")
     L.append("wl_echo:")
     for e in compiled():
-        L.append("        db %d,%d,%d,%d, %s, %d, 0,0,0,0, 0,0   ; %s (step 1: adds no names yet)" % (
+        L.append("        db %d,%d,%d,%d, %s, %d, %s, %s   ; %s" % (
             e["day"], E.MONTHS.index(e["month"]), E.TIMES.index(e["time"]),
             PLACES.index(e["place"]), mask(e["people"], PEOPLE, 4),
-            chunks.index("echo_" + e["id"]), e["id"]))
+            chunks.index("echo_" + e["id"]), mask(e["names"], PEOPLE, 4),
+            mask(e["places"], PLACES, 2), e["id"]))
     L.append("        db 0")
     open(os.path.join(ROOT, "src", "echoes.inc"), "w").write("\n".join(L) + "\n")
     print("echoes.inc: %d people, %d places, %d echoes (%s)" % (

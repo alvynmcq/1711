@@ -9,6 +9,11 @@
              window black (rows 10-19, the green settings go there), a
              brass bezel, three knobs on the base, rows 21-23 black for
              the keys.
+  brownsbay: (stage 4 step 2) Janet Boyd's house at Brown's Bay, 1 March
+             1711, evening (rows 0-13): a turf fire, nets drying on the
+             rafters, Janet mending a net by the fire, Bessie kneading
+             at the table, the blue cloak on its peg by the door. Two
+             ordinary women at home: the echo that clears them.
   attic    : the attic at Braehead, 1985 (rows 0-13): the slope of the
              roof, a skylight's grey daylight, tea chests, the set on the
              boards with the dust sheet half off it, its dial faintly green.
@@ -19,7 +24,7 @@ Writes art/<name>.scr and art/<name>.png (preview).
 import math
 import os
 from PIL import Image, ImageDraw
-from render import Pic, scr_preview, K, GREEN, YELLOW, WHITE, BR
+from render import Pic, scr_preview, K, BLUE, GREEN, YELLOW, WHITE, BR
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -131,8 +136,62 @@ def attic():
     return p
 
 
+def brownsbay():
+    p = Pic((0, 14), ink=YELLOW, seed=1987)
+    PH = 112
+    p.rect(0, 0, 255, PH - 1, 0.0)
+    # the back wall, whitewashed, catching the firelight; the floor
+    p.rect(0, 22, 255, 86, 0.02)
+    p.rect(0, 86, 255, PH - 1, 0.0)
+    # rafters, and nets hanging from them in loops
+    for x in range(10, 256, 48):
+        p.line([(x, 0), (x + 20, 22)], 0.25, 3)
+    p.line([(0, 20), (255, 20)], 0.3, 2)
+    for x0 in (100, 150, 196):
+        for k in range(0, 40, 5):
+            p.line([(x0 + k, 21), (x0 + 6 + k * 0.8, 40 + (k % 10))], 0.4, 1, WHITE)
+        p.line([(x0, 30), (x0 + 40, 32)], 0.35, 1, WHITE)
+    # the hearth, left: a turf fire, its glow on the wall and floor
+    p.rect(8, 64, 60, 90, 0.18)
+    p.glow(34, 80, 46, 0.55, YELLOW, squash=0.7)
+    p.poly([(20, 88), (26, 74), (34, 68), (42, 74), (48, 88)], 1.0, YELLOW + BR)
+    p.rect(14, 86, 54, 90, 0.4)
+    # Janet, seated by the fire, the net across her lap, bent to the needle
+    jx = 78
+    p.poly([(jx - 16, 98), (jx - 12, 66), (jx, 58), (jx + 12, 66), (jx + 18, 98)], 0.45, YELLOW)
+    p.ellipse((jx - 8, 42, jx + 8, 60), 0.75, YELLOW)            # her face, lit from the fire
+    p.ellipse((jx - 8, 44, jx, 58), 0.9, YELLOW + BR)
+    p.poly([(jx - 10, 50), (jx - 9, 40), (jx, 37), (jx + 9, 40), (jx + 6, 44), (jx - 6, 44), (jx - 8, 50)],
+           0.7, WHITE)                                          # her cap
+    p.line([(jx - 4, 51), (jx - 1, 52)], 0.15)
+    p.line([(jx - 24, 92), (jx + 22, 80)], 0.6, 1, WHITE)       # the net in her hands
+    for k in range(-20, 22, 6):
+        p.line([(jx + k, 78), (jx + k + 4, 94)], 0.5, 1, WHITE)
+    # Bessie at the table, right, her sleeves up, kneading
+    bx = 186
+    p.rect(150, 76, 230, 82, 0.4)                               # the table
+    p.rect(156, 82, 160, 100, 0.25)
+    p.rect(222, 82, 226, 100, 0.25)
+    p.poly([(bx - 14, 78), (bx - 12, 56), (bx, 50), (bx + 12, 56), (bx + 14, 78)], 0.4, WHITE)
+    p.ellipse((bx - 8, 32, bx + 8, 50), 0.8, YELLOW)
+    p.poly([(bx - 9, 38), (bx - 8, 30), (bx, 28), (bx + 8, 30), (bx + 6, 34), (bx - 6, 34)], 0.5, WHITE)
+    p.line([(bx - 4, 42), (bx - 1, 42)], 0.15)
+    p.line([(bx + 2, 42), (bx + 5, 42)], 0.15)
+    p.ellipse((bx - 14, 70, bx + 14, 78), 0.85, WHITE)          # the dough
+    p.glow(212, 66, 26, 0.45, YELLOW)                           # a rush light on the table
+    p.rect(211, 68, 213, 76, 0.9, WHITE)
+    p.ellipse((210, 63, 214, 68), 1.0, YELLOW + BR)
+    p.line([(bx - 12, 60), (bx - 8, 72)], 0.6, 3, YELLOW)       # her arms
+    p.line([(bx + 12, 60), (bx + 8, 72)], 0.6, 3, YELLOW)
+    # the door, far right, and the blue cloak on its peg beside it
+    p.rect(238, 26, 255, 86, 0.04)
+    p.poly([(224, 30), (230, 28), (236, 34), (238, 70), (220, 72)], 0.55, BLUE + BR)
+    p.grain(4)
+    return p
+
+
 if __name__ == "__main__":
-    for name, fn in (("wireless", wireless), ("attic", attic)):
+    for name, fn in (("wireless", wireless), ("attic", attic), ("brownsbay", brownsbay)):
         scr = fn().to_scr()
         open(os.path.join(HERE, name + ".scr"), "wb").write(scr)
         scr_preview(scr, os.path.join(HERE, name + ".png"))

@@ -1,4 +1,4 @@
-# 1711 (working title): project notes, stage 4 (1985), v1.1
+# 1711 (working title): project notes, stage 4 (1985), v1.2
 
 A ZX Spectrum 128K game. Islandmagee, 1985. Ruth Agnew, a clerk from
 Carrickfergus Borough Council, is listing the contents of Braehead House
@@ -18,7 +18,8 @@ for research only: nothing from it is used.
 
 **Stage 4 (decided 2 Dec) replaces the courtroom.** See "Stage 4: 1985,
 the wireless", next; step 1 (the wireless screen and the tag's echo) is
-in v1.1: see "What v1.1 has", under it. v1.0 (the courtroom day, 28 Nov, commit 1b7ce26) is
+in v1.1, step 2 (every drafted echo playable) in v1.2: see "What v1.2
+adds" and "What v1.1 has", under it. v1.0 (the courtroom day, 28 Nov, commit 1b7ce26) is
 kept in git and described below it as history; its testimony, portraits,
 pictures, text engine and build carry over.
 
@@ -114,8 +115,8 @@ and the ledger. scripts/echocheck.py walks it from the paper tag as a
 player would (only named people and places on the dials), and checks every
 echo is reachable, every ledger answer is shown by a reachable echo, the
 text fits (40 columns, 7 rows a page) and "witch" appears nowhere. The
-first chain (seven echoes, 28 Feb to 3 Mar, and three 1985 scenes) is drafted. v1.1 (step 1)
-compiles the tag's echo and the first two 1985 scenes; the rest is step 2.
+first chain (seven echoes, 28 Feb to 3 Mar, and three 1985 scenes) is drafted, and since v1.2
+all of it is compiled and playable.
 
 ### Decided (2 Dec)
 1. The finder is Ruth Agnew, a clerk with Carrickfergus Borough Council.
@@ -128,16 +129,50 @@ compiles the tag's echo and the first two 1985 scenes; the rest is step 2.
 ### Next
 1. Done in v1.1 (2 Dec): the wireless screen playing the tag's echo, with
    Ruth's attic scene before it. See "What v1.1 has".
-2. scripts/echoes.py compiles every echo, not just the tag's: the names
-   and places an echo adds go onto the dials (the engine already ORs them
-   in; v1.1 writes them as 0), each echo's picture or portrait (`show`),
-   the 1985 scene after "fit". A keytest for the tag's echo is done
-   (wireless.keys); add one for the kitchen and the left-to-the-player
-   Brown's Bay echo. Check the name rows' scrolling once there are more
-   than six names (wl_scroll, untested with two).
+2. Done in v1.2 (2 Dec): every echo compiled, adding its names and
+   places to the dials; pictures and portraits; tests kitchen and
+   brownsbay (the scrolling). See "What v1.2 adds".
 3. The rest of March: the thirty women, Janet Moore, the arrests, the
    gaol, the trial and the pillory as the last echoes; the ledger for all
    eight accused; Ruth's ending.
+
+## What v1.2 adds (stage 4, step 2; 2 Dec)
+
+- **All seven echoes** (arrive, kitchen, apron, fit, brownsbay, fetched,
+  parlour) are compiled and can be tuned. Hearing one adds the people and
+  places it names to the dials (the echo's names and places masks, ORed
+  into wl_kp and wl_kl; the lists are rebuilt when the set comes back).
+  Ten names in all by the parlour: four rows of three, two shown, the
+  rows scroll with the chosen name (wl_scroll, tested).
+- **What each echo shows** (data/echoes.py `show`): arrive and apron,
+  Isobel's portrait; kitchen, Lowry's; fit, Mr Gordon's; fetched,
+  Dickey's; parlour, Mayor Ellis's (the v1.0 witness portraits, 16 x 14,
+  centred); brownsbay, a new picture (art/wireless_art.py `brownsbay`:
+  Janet Boyd's house, a turf fire, nets on the rafters, Janet mending a
+  net, Bessie kneading at the table by a rush light, the blue cloak on its
+  peg by the door: two ordinary women at home). The setting's line moved
+  to row 14, under the taller portraits.
+- **The count**: an echo with `count` (the fit) ends with a page in green,
+  "The needle will not settle. This echo leads to three more." (the
+  number is its leads). Decided here; the wording is easy to change in
+  scripts/echoes.py.
+- **The 1985 scene after the fit** (the council phones; Ruth's notebook:
+  where was Janet Boyd that evening?) plays after it, as the one after
+  arrive does.
+- Memory: the prologue's pictures (house, window, grave) moved from bank
+  1 to bank 7 to make room for the echo chunks; bank 1 has 2286 free,
+  bank 7 7325. Code 6000h-9C70h (9103 free below C000h). Tape 48193 bytes.
+- Tests: kitchen.keys (the tag's echo, then by keys to the kitchen: two
+  names off, KITCHEN, NIGHT, Margaret Wylie and Lowry on, the echo, the
+  set with six names); brownsbay.keys (every name and place poked on
+  during the tag's echo; Brown's Bay, 1 MAR, Janet Boyd and Bessie Shaw
+  on, along to Janet Moore and back so the rows scroll both ways, the
+  echo and its picture). The references that changed: wireless.keys (the
+  setting's line on row 14; the two names the tag's echo adds), the
+  title and credits (v1.2). The fit, fetched and parlour echoes were
+  looked at by poking the dials (not kept as tests).
+- Not yet: Janet Moore is on the dials after the parlour but has no echo;
+  the ledger, H for hints and the ending are step 3.
 
 ## What v1.1 has (stage 4, step 1; 2 Dec)
 
@@ -175,7 +210,7 @@ ending (its tests now press T); remove it then, with trial.asm.
   second.
 - **An echo** (chunk "echo_ID"): the screen cleared, its `show` (Isobel's
   portrait for the tag's echo, at row 0, cell 11), the setting in bright
-  green on row 13, its pages typed in candle yellow from row 15, then the
+  green on row 13 (row 14 since v1.2), its pages typed in candle yellow from row 15, then the
   1985 scene after it (the attic picture; Ruth's notebook lines in bright
   green), then the set again with its setting kept. Hearing an echo again
   plays it again, scene and all.
