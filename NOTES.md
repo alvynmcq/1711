@@ -1,16 +1,122 @@
-# 1711 (working title): project notes, v1.0
+# 1711 (working title): project notes, stage 4 (1985)
 
-A ZX Spectrum 128K game. You are Justice Lyle at the Carrickfergus
-Assizes, 31 March 1711: the one judge who argued for acquittal, and the
-only voice the accused have. Witnesses testify a line at a time; their
-stories have drifted since March; you press them and set the court record
-against what they say, before the clock and the bench run out. The horror
-is the process: what is heard, and what the court lets pass.
+A ZX Spectrum 128K game. Islandmagee, 1985. Ruth Agnew, a clerk from
+Carrickfergus Borough Council, is listing the contents of Braehead House
+before it is sold. In the attic she finds an old wireless set that picks
+up 1711 instead of the radio. Tune it to a date, a time, a place and the
+people there, and you hear what happened. Wrong settings give static. What
+people say in one echo points you to the next. Ruth works out, for each of
+the eight accused women, where she really was when Isobel cried out
+against her and who first put her name forward. 1985 can't change 1711,
+but it can put the truth on record.
 
 Based on the trial documents edited by Andrew Sneddon and Shannon Devlin
-(w1711.org, CC BY 4.0). Real places and dates; every person renamed. The
-w1711 graphic novel (CC BY-NC-ND) was read for research only: nothing from
-it is used.
+(w1711.org, CC BY 4.0). Real places and dates are the anchor; every person
+is renamed; the game invents freely where play needs it (decided 2 Dec: "it
+is supposed to be a game"). The w1711 graphic novel (CC BY-NC-ND) was read
+for research only: nothing from it is used.
+
+**Stage 4 (decided 2 Dec) replaces the courtroom.** See "Stage 4: 1985,
+the wireless", next. v1.0 (the courtroom day, 28 Nov, commit 1b7ce26) is
+kept in git and described below it as history; its testimony, portraits,
+pictures, text engine and build carry over.
+
+## Stage 4: 1985, the wireless (decided 2 Dec)
+
+### Why
+The courtroom never felt right to play. Structure taken from The Incident
+at Galley House (and Return of the Obra Dinn for the deduction): scenes
+found by a setting built from clues, identities and facts confirmed a few at
+a time. Structure only: no names, art, text or devices from either game.
+Their machine is a seance machine with a lever; ours is a 1930s-looking
+wireless that tunes to the past, and nothing here is copied.
+
+### What stays fixed (the game's rules)
+- The game never suggests the accused were witches; no text says "witch".
+  The echoes show only what physically happened, so no spectre ever
+  appears in them: when Isobel cries that a woman is at the bed, tuning to
+  that woman's house at that hour finds her at home. The device is the
+  only impossible thing in the game, and it is what clears them.
+- The accused are drawn as ordinary people, and their echoes are ordinary
+  (work, family, fear). No invented secrets or crimes for them. Invention
+  about the Mayor, the minister and the bench is fair game, and the humour
+  is aimed there.
+- Isobel is a frightened young woman far from home, led by the house. She
+  is not a villain.
+- The last screen says what really happened in 1711. The credits say the
+  code, art and text were made with AI help.
+- Colour: mostly black, candle yellow, white. 1985 gets its own colour
+  (the wireless's dial in green) so the two times never blur. Red stays
+  for the verdict-like moments: a confirmed truth on the ledger.
+
+### The wireless (the main screen)
+Four settings, each on its own dial, O/P to choose a dial, Q/A to turn it:
+- **Date**: day and month, from September 1710 to 31 March 1711 (the year
+  follows from the month).
+- **Time**: MORNING, NOON, EVENING, NIGHT.
+- **Place**: only places someone has named in an echo (Braehead's hall,
+  kitchen, Isobel's room; Janet Boyd's house at Brown's Bay; the Mayor's
+  parlour in Carrickfergus; ...).
+- **People**: up to four, chosen from those someone has named. An echo
+  plays only when everyone in it is chosen, and no one else.
+
+ENTER tunes. A match: the set warms up, a picture or portrait, the echo
+typed a line at a time. No match: static (AY noise) and the needle drops.
+The first setting is written on a paper tag tied to the set.
+
+### Echoes
+Each echo has a date, time, place, the people in it, and pages of text
+(period wording: "saith", "How came you to lie?"). Some name new people
+or places, which then appear on the dials. Clues to other echoes are in
+what is said, sometimes plain ("I'll sit up with Margaret in the kitchen
+tonight") and sometimes left to the player (Isobel cries that Janet Boyd
+is at the bed: where was Janet Boyd at that hour?). Some echoes show a
+number: how many more echoes their clues lead to.
+
+### 1985
+Short scenes between echoes: the attic, Ruth's notebook, the council
+ringing about the sale, the set's valves glowing. Plain, dry, a little
+funny. Ruth's notebook doubles as the hint system: H gives a nudge for the
+next echo, pressed again a stronger one, a third time the setting.
+
+### The ledger (the deduction)
+A page per accused woman: the moment Isobel cried out against her, and two
+blanks: WHERE SHE WAS (a place) and WHO NAMED HER FIRST (a person). Filled
+from the dials' lists. Correct answers are confirmed only three at a time,
+so guessing doesn't pay. A confirmed truth is stamped in red.
+
+### The ending
+Ruth takes the ledger to the council, the paper, whoever will listen. How
+much of it is confirmed decides the 1985 ending (all eight, some, none),
+and nothing in 1711 changes: the last echo is the verdict and the pillory.
+Then "What happened in 1711", then the credits.
+
+### What carries over from v1.0
+The text engine and its typing, the font, the bank packing and build.py,
+the testimony (rewritten as echoes), the portraits and falters (a falter
+when someone lies), the pictures (the court, the dock, Isobel brought in,
+the pillory, the house, the window, the grave), the AY bell, keytest.py.
+What goes: the cross-examination, the bench's patience, the day's clock,
+the charges and the verdict's arithmetic.
+
+### Data (draft, 2 Dec)
+data/echoes.py holds the people, the places, the echoes, the 1985 scenes
+and the ledger. scripts/echocheck.py walks it from the paper tag as a
+player would (only named people and places on the dials), and checks every
+echo is reachable, every ledger answer is shown by a reachable echo, the
+text fits (40 columns, 7 rows a page) and "witch" appears nowhere. The
+first chain (seven echoes, 28 Feb to 3 Mar, and three 1985 scenes) is drafted; the engine is not
+started.
+
+### Open questions (for alvynmcq)
+1. Ruth Agnew, council clerk, is a placeholder: who should the finder be?
+2. Do the dates hold? Taken as: the house disturbed from September 1710,
+   Agnes Wylie dead in February, Isobel arriving at the end of February,
+   the first accusations at the start of March. Check against w1711.
+3. Up to four people a setting, four times of day: enough, or too fiddly
+   on Q/A?
+
+## History: the courtroom (v1.0 and before)
 
 **v1.0 (28 Nov) is the whole day**: the seven witnesses, Isobel brought
 in, the charges, the verdict. See "What v1.0 has", next, then "Stage 3:
