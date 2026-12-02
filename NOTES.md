@@ -50,15 +50,23 @@ wireless that tunes to the past, and nothing here is copied.
   for the verdict-like moments: a confirmed truth on the ledger.
 
 ### The wireless (the main screen)
-Four settings, each on its own dial, O/P to choose a dial, Q/A to turn it:
-- **Date**: day and month, from September 1710 to 31 March 1711 (the year
-  follows from the month).
-- **Time**: MORNING, NOON, EVENING, NIGHT.
-- **Place**: only places someone has named in an echo (Braehead's hall,
-  kitchen, Isobel's room; Janet Boyd's house at Brown's Bay; the Mayor's
-  parlour in Carrickfergus; ...).
-- **People**: up to four, chosen from those someone has named. An echo
-  plays only when everyone in it is chosen, and no one else.
+Four settings (decided 2 Dec). Three are dials, and people are a row of
+switches, so choosing a group stays quick when twenty names are known:
+- **Date**: a dial, day and month, from September 1710 to 31 March 1711
+  (the year follows from the month). Q/A turn it and auto-repeat when
+  held; the month rolls over with the days.
+- **Time**: a dial: MORNING, NOON, EVENING, NIGHT.
+- **Place**: a dial of the places someone has named in an echo (Braehead's
+  hall, kitchen, Isobel's room; Janet Boyd's house at Brown's Bay; the
+  Mayor's parlour in Carrickfergus; ...), about a dozen at most.
+- **People**: a row of names, those someone has named. O/P move along it,
+  SPACE switches a name on (bright) or off (dim), up to four on. When the
+  names outgrow a row it scrolls, or splits into groups (Braehead, the
+  accused, Carrickfergus). An echo plays only when everyone in it is on,
+  and no one else.
+- The set keeps its last setting, so the next tuning changes only what
+  differs. (Typed settings, as in Type Help, were ruled out: too slow on
+  the Spectrum's keys.)
 
 ENTER tunes. A match: the set warms up, a picture or portrait, the echo
 typed a line at a time. No match: static (AY noise) and the needle drops.
@@ -108,13 +116,23 @@ text fits (40 columns, 7 rows a page) and "witch" appears nowhere. The
 first chain (seven echoes, 28 Feb to 3 Mar, and three 1985 scenes) is drafted; the engine is not
 started.
 
-### Open questions (for alvynmcq)
-1. Ruth Agnew, council clerk, is a placeholder: who should the finder be?
-2. Do the dates hold? Taken as: the house disturbed from September 1710,
-   Agnes Wylie dead in February, Isobel arriving at the end of February,
-   the first accusations at the start of March. Check against w1711.
-3. Up to four people a setting, four times of day: enough, or too fiddly
-   on Q/A?
+### Decided (2 Dec)
+1. The finder is Ruth Agnew, a clerk with Carrickfergus Borough Council.
+2. Dates need not be exact: the anchor is the house disturbed from
+   September 1710, Agnes Wylie dead in February, Isobel arriving at the end
+   of February, the first accusations at the start of March, the trial on
+   31 March. Echoes may be placed where play needs them.
+3. The wireless as above: three dials and a row of name switches.
+
+### Next
+1. The wireless screen (O/P between dials and the name row, Q/A, SPACE,
+   ENTER, static on a miss) playing the tag's echo, with Ruth's attic
+   scene before it.
+2. scripts/echoes.py to compile data/echoes.py for the engine, as
+   scripts/trial.py did for the trial; a keytest for the tag's echo.
+3. The rest of March: the thirty women, Janet Moore, the arrests, the
+   gaol, the trial and the pillory as the last echoes; the ledger for all
+   eight accused; Ruth's ending.
 
 ## History: the courtroom (v1.0 and before)
 
